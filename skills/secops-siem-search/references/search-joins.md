@@ -41,7 +41,7 @@ match:
 ```
 ## Joins in search
 The examples in this section demonstrate syntax used in Search.
-Queries in Search are case-insensitive by default.
+Queries in Search are case-insensitive by default. Note: When case-insensitive search is active, string variables in the `match:` section are automatically lowercased for grouping, and the returned `match:` values appear in lowercase. Variables in the `outcome:` section (for example, `array_distinct(...)`, `max(...)`, and `min(...)`) aren't lowercased and preserve their original casing. If you need the original casing in `match:` columns (such as for Base64-encoded payloads), you can either project the raw field in the `outcome:` section using `array_distinct(...)`, or switch your Search mode to Case-Sensitive (which makes the `match:` grouping case-sensitive).
 ### Event-event join
 An event-event join connects two different Universal Data Model (UDM) events. The following example query links a `USER_LOGIN` event with another event to find the hostname (`altostrat`) that the user interacted with, based on a common IP address:
 ```
