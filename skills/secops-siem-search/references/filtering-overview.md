@@ -2,5 +2,6 @@
 
 # Procedural filtering overview
 Supported in:    Google SecOps   SIEM
-Procedural filtering allows you to further filter investigation data by attributes including event type, log source, network connection status, and Top Level Domain (TLD). The available filtering options vary based on your current Google Security Operations view and the breadth of security data present in the UI.
-This describes how to access and use Procedural Filtering when investigating an alert using Google SecOps for the following views:  User view Asset view Domain view IP Address view Hash view Raw Log Scan view
+Procedural filtering lets you filter investigation data by attributes such as event type and log source.
+To filter raw logs in SIEM Search, see Filter data in raw log search.
+To filter UDM events, entities, alerts, and detections in SIEM Search using the Aggregations panel and Add filter options, see Understand search and Investigate an entity using SIEM Search.

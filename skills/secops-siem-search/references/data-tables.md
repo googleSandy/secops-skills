@@ -99,11 +99,12 @@ To use operators (such as `not`, `!=`, `>`, `>=`, `<`, `<=`) in your query, you 
 Google SecOps treats any rule with a data table `join` as a multi-event rule, which requires a `match` section in the rule definition.
 To filter data by matching values from UDM events against rows in the data table, consider the following join syntax:
 Correct join syntax:
-Row-based "combination exclusion" requires, for example, a `left outer` join and a `where` clause checking for `nulls`.
+Detection rules (left anti-join): To exclude events when a specific combination of multiple fields matches the same row in a data table (anti-join), bind the event fields to the data table columns using equality (`=`) in the `events` section, and specify `$e and #<data_table_name> = 0` in the `condition` section. Alternatively, include `#<data_table_name> >= 0` in the `condition` section so the compiler performs a left outer join (for example, `$e and #<data_table_name> >= 0 and $match_count = 0` when counting matched rows in `outcome` using `$match_count = count(%<data_table_name>.<column_name>)`). If any row in the data table matches all bound columns, the row count is greater than zero and the rule excludes the event. For more information, see Left anti-join (exclusion) examples in rules.
+Search and dashboards:  With a `match` section (aggregated Search and dashboards): Repeat `left join` on each joined column in the `events` section (for example, `left join $e.field1 = %<data_table_name>.col1` and `left join $e.field2 = %<data_table_name>.col2`), and add `#<data_table_name> = 0` in the `condition` section (or count a matched column in `outcome` and evaluate `$match_count = 0` in `condition`). Without a `match` section (unaggregated multi-stage Search and dashboards): Place the repeated `left join` statements in a named `stage` that outputs a data table column in `outcome` (for example, `$matched_col = %<data_table_name>.<column_name>`), filter for `$<stage_name>.matched_col = ""` in the main `events` section (unmatched stage string outputs default to empty strings rather than null), and project the needed stage fields in the main `outcome` section.
 Incorrect join syntax:
-Don't wrap `NOT` around multiple row-based equality conditions. This syntax does not achieve an "exclude if this combination is found" effect.
-For example, don't use this syntax: `NOT (field1 = %table.col1 AND field2 = %table.col2)`
-This is because the match is still applied row by row. If any row fails the inner combined condition, the `NOT` causes that row's evaluation to be `true`, potentially including the event rather than excluding it.
+Don't wrap `NOT` around multiple row-based equality conditions (for example, `NOT ($e.field1 = %table.col1 AND $e.field2 = %table.col2)`). The match evaluates row by row against the data table. If any row fails the inner combined condition, the `NOT` evaluates to `true`, potentially including the event rather than excluding it.
+Don't use independent inequality operators across multiple columns (for example, `$e.field1 != %table.col1 AND $e.field2 != %table.col2`) without a positive join condition (`=`), which causes a compilation error. Even when paired with a positive join on another column, inequality operators evaluate columns on the same joined row and match whenever any joined row differs, rather than verifying that no row matches the tuple.
+Don't confuse row-based comparisons with column-based membership checks (`not $e.field1 in %table.col1 and not $e.field2 in %table.col2`). Column-based `in` checks evaluate each column independently across the entire data table, excluding an event if `field1` appears in one row and `field2` appears in another row, even if both values never appear together in the same row.
 To use a data table column of type `CIDR` or `regex` for row-based comparison, use the following syntax:
 ```
 net.ip_in_range_cidr($e.principal.ip, %<data_table_name>.<column_name>)
@@ -223,6 +224,35 @@ $e.principal.hostname = %example_table.hostname
 ```
 The following example illustrates how a data table and UDM event data work together.
 Based on the logic in the preceding YARA-L query, a user with `user ID 32452` surfaces in the detection as the user's `hostname` from the system, and matches the `hostname` in the data table.    Data table    uid  title  hostname      32452  HR  host1    64452  Finance  host2    46364  IT  host3        UDM event table    principal  metadata  security_result  principal      32452  USER_LOGIN  ALLOW  host1    64589  USER_LOGIN  ALLOW  host9    87352  USER_LOGIN  ALLOW  host4
+#### Exclude events using a multi-column row-based anti-join
+To exclude events only when a specific combination of fields matches the same row in an exclusion data table (a left anti-join), bind each event field to its corresponding data table column in the `events` section and specify `#<data_table_name> = 0` in the `condition` section.
+The following example detection rule excludes events when both the rule name and the principal hostname match the same row in the `exclusion_table`:
+```
+rule multi_column_row_exclusion {
+
+  meta:
+    author = "Google SecOps"
+    description = "Excludes events matching a specific rule and hostname combination in the same row of an exclusion data table."
+
+  events:
+    $e.metadata.event_type = "USER_LOGIN"
+    $e.security_result.rule_name = $rule_name
+    $e.principal.hostname = $hostname
+
+    // Both fields must match the SAME row in the exclusion data table
+    $rule_name = %exclusion_table.rule_name
+    $hostname = %exclusion_table.hostname
+
+  match:
+    $rule_name, $hostname over 5m
+
+  condition:
+    // Triggers only when the event exists and no matching combination row exists in the data table
+    $e and #exclusion_table = 0
+}
+
+```
+For more examples of outer joins and anti-joins, see Correlate data using outer joins.
 ## Write results from YARA-L queries to data tables
 You can write the results from YARA-L queries to a data table. Using this feature, you can create data tables from your Google SecOps data and use those tables to filter and enhance other data.
 You can use the YARA-L query write syntax for the following:

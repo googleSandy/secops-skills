@@ -2,4 +2,5 @@
 
 # Investigative views overview
 Supported in:    Google SecOps   SIEM
-Google Security Operations lets you investigate many different aspects of the information stored in your Google SecOps account using the investigation views:  Alert view Asset view Domain view File view IP address view Uppercase alert view User view  Note: UDM search provides enhanced capabilities that let you conduct more thorough investigations of the events and alerts within your Google SecOps instance than is possible using investigation views alone. For more information, see UDM search.
+Google Security Operations lets you investigate alerts stored in your Google SecOps account using the following investigative views:  Alert view Uppercase alert view
+To investigate entities such as assets, domains, files, IP addresses, and users, as well as events and alerts in SIEM Search, see Understand search and Investigate an entity using SIEM Search.

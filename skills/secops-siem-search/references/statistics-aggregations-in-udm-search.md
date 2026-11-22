@@ -273,11 +273,10 @@ outcome:
 This section outlines the data visualization capabilities within Google SecOps Unified Data Model (UDM) search. This feature allows Security Operations Center (SOC) analysts to efficiently detect, investigate, and respond to threats by creating visualizations from search results and saving them to dashboards.
 To create visualizations, you need the `chronicle.nativeDashboards.create` and `chronicle.nativeDashboards.update` IAM permissions.
 ### Create and save visualizations to add to the dashboard
-To create and save visualizations to add to the dashboard, do the following:
-Write a YARA-L query with `match` and `outcome` sections.
+To create and save visualizations to add to the dashboard, do the following:  Write a YARA-L query with `match` and `outcome` sections. Woul
 Select a date range, and then click the Run Search to run the query. View the results on the Statistics and Visualize tabs. Note: The Visualize tab is displayed only when you run a search in Advanced Mode. For more information, see Understand the search-execution modes.
 On the Visualize tab, do the following: a. Select a chart type from the Chart type list. b. Adjust settings under Data Settings to customize the chart.
 On the Add to dashboard screen, do the following: a. Enter a chart name, description, and time range. b. Choose to add the chart to an existing dashboard or create a new dashboard.
 Click Add to Dashboard to add the chart to dashboard.
 ## Limitations
-The following limitations apply to statistical query execution:  Queries can't process data older than 90 days (a 3-month lookback period). Statistical queries return a maximum of 100,000 results (UI and long-running operation API only).
+The following limitations apply to statistical query execution:  The maximum time range (duration) for a single statistical query is 90 days. You can query historical data older than 90 days (up to your configured data retention period), provided the selected query duration doesn't exceed 90 days. Statistical queries return a maximum of 100,000 results (UI and long-running operation API only).

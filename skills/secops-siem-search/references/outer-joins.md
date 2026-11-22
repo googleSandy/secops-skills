@@ -204,7 +204,7 @@ rule anti_join_scanner_exclusion {
 }
 
 ```
-Alternatively, you can count the matched data table rows in the `outcome` section (`$scanner_match_count = count(%authorized_scanners_exclusion.hostname)`) and evaluate `$e and $scanner_match_count = 0` in the `condition` section:
+Alternatively, you can count the matched data table rows in the `outcome` section (`$scanner_match_count = count(%authorized_scanners_exclusion.hostname)`) and include `#authorized_scanners_exclusion >= 0` in the `condition` section so the compiler performs a left outer join (`$e and #authorized_scanners_exclusion >= 0 and $scanner_match_count = 0`):
 ```
 rule anti_join_outcome_count {
   meta:
@@ -225,7 +225,7 @@ rule anti_join_outcome_count {
     $scanner_match_count = count(%authorized_scanners_exclusion.hostname)
 
   condition:
-    $e and $scanner_match_count = 0
+    $e and #authorized_scanners_exclusion >= 0 and $scanner_match_count = 0
 }
 
 ```
@@ -301,7 +301,7 @@ $e2.metadata.event_type = "NETWORK_CONNECTION"
 
 right join $e1.principal.hostname = $e2.principal.hostname
 
-$host = $e1.principal.hostname
+$host = $e2.principal.hostname
 
 match:
   $host over 5m

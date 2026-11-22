@@ -8,16 +8,16 @@ The asset namespacing feature lets you classify categories of assets sharing a c
 All assets have a namespace that is either automatically defined or manually configured. If no namespace is provided in the logs, a default namespace is associated with the assets which is labeled untagged in the Google SecOps UI. Logs ingested into Google SecOps before namespace support are implicitly labeled as part of the default or untagged namespace.
 You can configure namespaces using the following:  Linux version of the Google SecOps Forwarder. Some of the normalization parsers (for example, for Google Cloud) can automatically populate namespace (for Google Cloud, based on project and VPC identifiers). Chronicle Ingestion API. Google SecOps Feeds Management.  Note: Namespaces are not applied to security data ingested prior to April 1, 2021.
 ## Namespaces in the Google SecOps UI
-You will see the namespace attached to your assets throughout the Google SecOps UI, especially whenever there is a list of assets, including the following:  UDM Search Raw Log Scan Detection views  Note: The following sections illustrate some of the places that namespaces appear in the UI. They also appear in many of the other views used for investigation.
-## Search bar
-When using the search bar, the namespaces associated with each asset are displayed. Selecting an asset within a specific namespace opens it in Asset view, showing the other activities associated with the same namespace.
-Any asset not associated with a namespace is assigned to the default namespace. However, the default namespace is not displayed in lists.
-### Asset view
-In Asset view, the namespace is indicated in the title of the asset at the top of the page. If you select the drop down menu by clicking on the down arrow, you can select the other namespaces associated with the asset.
-Asset view with namespaces
-### IP Address, Domain, and Hash views
-Throughout the Google SecOps user interface, namespaces are shown anywhere an asset is referenced (except for the default or untagged namespace), including within the IP address, Domain, and Hash views.
-For example, in IP Address view, namespaces are included in both the asset tab and in the prevalence graph.
+You see the namespace attached to your assets throughout the Google SecOps UI, especially whenever there is a list of assets, including the following:  SIEM Search Alerts & IOCs and the Alert view Rule Detections view and Curated Detections
+Any asset not associated with a custom namespace is assigned to the default untagged namespace. However, the default namespace isn't displayed in lists.
+### Search by namespace in SIEM Search
+In SIEM Search, you can filter for assets within a specific namespace by including namespace UDM fields in your query, such as `principal.namespace`, `target.namespace`, `src.namespace`, or `observer.namespace`. For example:
+```
+principal.hostname = "workstation-1" and principal.namespace = "CORPORATE"
+
+```
+### View namespaces on the Overview and Results tabs
+When you search for an asset, IP address, domain, or file hash in SIEM Search, namespaces are shown anywhere an asset is referenced, except for the default or untagged namespace:  Overview tab: The Entities list, Entity summary panel, Associated Entities panel, Prevalence of Assets panel, and the Entity context panel display the namespace associated with each asset. If an asset indicator such as an IP address or hostname exists in multiple namespaces, you can select the specific namespace-scoped asset entity from the Entities list to view its summary and activity. Results tab: You can view and filter by namespace fields in the Aggregations panel, add namespace columns to the Events table, or inspect the namespace of an asset in the Event Viewer on the Event Fields and Entities tabs.
 ### Ingestion labels
 To further narrow your search, you can use ingestion labels to set up separate feeds. For a full list of supported ingestion labels, see Supported default parsers.
 ## Examples: three ways to add a namespace to logs

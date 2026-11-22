@@ -3,7 +3,7 @@
 # Parsers overview
 Supported in:    Google SecOps   SIEM
 This document provides an overview of how Google Security Operations parses raw logs to the Unified Data Model (UDM) format.
-Google SecOps can receive log data originating from the following ingestion sources:  Google SecOps forwarder Chronicle API Feed Chronicle API Third-party technology partner
+Google SecOps can receive log data from the following ingestion sources:  Google Cloud log ingestion Bindplane agent Data feeds Chronicle API ingestion methods Third-party technology partners  Note: The Google SecOps forwarder is deprecated and stops ingesting data on April 1, 2027. Google recommends using the Bindplane agent instead.
 In general, customers send data as original raw logs. Google SecOps uniquely identifies the device that generated the logs using the LogType. The LogType identifies both:  the vendor and device that generated the log, such as Cisco Firewall, Linux DHCP Server, or Bro DNS. which parser converts the raw log to structured UDM. There is a one-to-one relationship between a parser and a LogType. Each parser converts data received by a single LogType.
 Google SecOps provides a set of default parsers that read original raw logs and generate structured UDM records using data in the original raw log. Google SecOps maintains these parsers. Customers can also define custom data mapping instructions by creating a customer-specific parser. If you submit a multi-line payload, the system interprets each line as a separate log entry.
 The parser contains data mapping instructions. It defines how data is mapped from the original raw log to one or more fields in the UDM data structure.

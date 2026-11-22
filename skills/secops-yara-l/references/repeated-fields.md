@@ -25,8 +25,20 @@ When writing a condition with `any` or `all`, be aware that negating the conditi
 For example:  `not all $e.principal.ip = "192.168.12.16"` checks if not all IP addresses match `192.168.12.16`, meaning the query is checking at least one IP address doesn't match `192.168.12.16` `all $e.principal.ip != "192.168.12.16"` checks if all IP addresses don't match `192.168.12.16`, meaning the query is checking that no IP addresses match to `192.168.12.16`
 Constraints:  `any` and `all` operators are only compatible with repeated fields (not scalar fields). `any` and `all` cannot be used to join two repeated fields. For example, `any $e1.principal.ip = $e2.principal.ip` is not valid. `any` and `all` operators are not supported with the reference list expression.
 ### Unmodified expressions
+Note: To avoid unexpected match behavior when evaluating a repeated field, use the `any` or `all` modifiers. By default, an unmodified expression on a single repeated field evaluates to `true` if any element satisfies the condition.
+For example, consider an event where the `security_result` field is a repeated field:
+```
+security_result[0].threat_id = "threat_a"
+security_result[1].threat_id = "threat_b"
+security_result[1].rule_name = "rule_b"
+security_result[2].threat_id = "threat_c"
+
+```
+An unmodified search query such as `$e.security_result.rule_name = ""` returns this event because the default repeated field behavior evaluates to `true` if any element satisfies the condition. The query matches index `0` and index `2`, where the `rule_name` field isn't present (an empty string).
+Similarly, the same event also matches the `$e.security_result.rule_name != ""` query because the condition is met at index `1`.
+To check that the `rule_name` field is absent in all of the `security_result` elements, use the `all` operator: `all $e.security_result.rule_name = ""`. This query doesn't match the example event.
 With unmodified expressions, each element in the repeated field is treated individually. If an event's repeated field contains n elements, then the query is applied on n copies of the event, where each copy has one of the elements of the repeated field. These copies are transient and not stored.
-The rule is applied on the following copies:    event copy principal.ip principal.hostname     event_copy_1 "192.0.2.1" "host"   event_copy_2 "192.0.2.2" "host"   event_copy_3 "192.0.2.3" "host"
+For the preceding `event_original` example dataset, a rule is applied on the following copies:    event copy principal.ip principal.hostname     event_copy_1 "192.0.2.1" "host"   event_copy_2 "192.0.2.2" "host"   event_copy_3 "192.0.2.3" "host"
 If any event copy satisfies all unmodified conditions on the repeated field, the event as a whole satisfies all the conditions. Therefore, if you have multiple conditions on a repeated field, then a single event copy must satisfy all of them. The following query examples use the preceding example dataset to demonstrate this behavior.
 #### Example: Unmodified expressions
 The following rule returns one match when run against the `event_original` example dataset, because `event_copy_1` satisfies all of the events predicates:
