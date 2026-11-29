@@ -1,7 +1,7 @@
 # Source: https://docs.cloud.google.com/chronicle/docs/event-processing/using-parser-extensions
 
 # Develop parser extensions
-Supported in:    Google SecOps   SIEM
+Supported in:    Unified SecOps   SIEM
 This document explains how to create parser extensions to extract fields from raw log data and map them to destination UDM (Unified Data Model) fields within the Google Security Operations platform.
 The document outlines the parser extension creation process:  Create parser extensions. Prerequisites and limitations. Identify source fields in the raw log data. Select the appropriate destination UDM fields.
 Choose the appropriate parser extension definition approach:

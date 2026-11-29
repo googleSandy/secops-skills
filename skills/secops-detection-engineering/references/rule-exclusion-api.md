@@ -1,7 +1,7 @@
 # Source: https://docs.cloud.google.com/chronicle/docs/investigation/rule-exclusion-api
 
 # Manage rule exclusions
-Supported in:    Google SecOps   SIEM
+Supported in:    Unified SecOps   SIEM
 This document explains how to programmatically manage rule exclusions in Google Security Operations using the API. Exclusions serve as filters that you define based on Unified Data Model (UDM) fields to prevent specific detections from generating alerts. By identifying known or safe activities, these filters stop unnecessary noise in your dashboard. Note: Rule exclusions apply only to curated rules and curated rule sets. Custom rules aren't supported. To suppress alerts from custom rules, add exclusion logic to the YARA-L rule definition, or use data tables to maintain exclusion lists across multiple rules. For more information, see Configure alert suppression.  Caution: Don't apply a rule exclusion directly to a composite rule. You must apply the exclusion to the foundational underlying rules that feed into the composite rule. This is because rule exclusions are evaluated against UDM fields (like `principal.user.userid`), but composite rules trigger based on other detections rather than UDM fields. If you apply a rule exclusion directly to a composite rule, the exclusion will fail to match, and the event won't get excluded.
 To find the foundational rule, you can inspect the composite rule definition in the Google SecOps console (under Content Hub > Curated Detections) and review the `events:` section of the YARA-L logic to identify the foundational rule names.
 ## Create an exclusion with outcome filters

@@ -1,7 +1,7 @@
 # Source: https://docs.cloud.google.com/chronicle/docs/yara-l/outcome-syntax
 
 # Outcome section syntax
-Supported in:    Google SecOps   SIEM
+Supported in:    Unified SecOps   SIEM
 The `outcome` section of a YARA-L query defines outcome variables that specify the output for a search and dashboard query and additional context and information to a detection when a rule is triggered. These variables can be used for various purposes such as displaying relevant data on dashboards and creating risk scores.
 ## Define outcome section
 Use the `$` character, followed by a variable name, to define an outcome variable in the `outcome` section of a single query. You can define up to 20 outcome variables. The variable names themselves are arbitrary. For rules, outcome values are computed and aggregated based on each detection.

@@ -1,7 +1,7 @@
 # Source: https://docs.cloud.google.com/chronicle/docs/event-processing/entity-graph
 
 #  Entity Context Graph overview
-Supported in:    Google SecOps   SIEM
+Supported in:    Unified SecOps   SIEM
 This document provides an overview of the Entity Context Graph (ECG), covering its data sources, processing pipeline, and applications in rules and search. The ECG is a core entity data model that provides essential context for advanced threat detection, investigation, and threat hunting in detection rules, search, and dashboards. The ECG processing pipeline (merges) contextual information from across each Google SecOps environment.
 The ECG also calculates summary metrics for entities. These include prevalence (how often a specific entity occurs in your UDM data compared to other entities), and an entity's `first-seen-time` and `last-seen-time`. It also identifies key enrichment sources and indicators of compromise (IOC) sources like Google Threat Intelligence (GTI), Safe Browsing, WHOIS, and VirusTotal data.
 The ECG uses UDM events to do the following:  Build an enriched, correlated, and comprehensive view of internal entities (assets and users) and external entities (IOCs). Identify the relationships between these entities.
@@ -39,7 +39,7 @@ For example, Google SecOps ingests user data for `jdoe` from three sources: Okta
 Google SecOps requires several specific data sources to create and update entities.
 ### Critical entity context ECG data sources
 Authoritative data sources for your environment's users and assets provide the most critical log data for building an entity data model. For example:
-Category Critical data sources Entities populated     Identity and access management Active Directory, Azure AD, Okta, Google Cloud Identity `user`,`group`   Asset inventory CMDBs, JAMF, Microsoft Intune `asset`   Threat intelligence Custom or third-party feeds, Google Threat Intelligence (GTI) `ip_address`,`domain_name`,`file`
+Category Critical data sources Entities populated     Identity and access management Active Directory, Azure AD, Okta, Cloud Identity `user`,`group`   Asset inventory CMDBs, JAMF, Microsoft Intune `asset`   Threat intelligence Custom or third-party feeds, Google Threat Intelligence (GTI) `ip_address`,`domain_name`,`file`
 #### Example search
 To list parsers that support each category:  Go to Supported log types with a default parser.
 Type a category in the search bar, for example:  For parsers relevant to asset inventory, type `inventory` or `asset`. For parsers relevant to identity and access management, type `identity`. For parsers relevant to threat intelligence, type `IOC`.
@@ -49,7 +49,7 @@ Google SecOps enhances entity profiles based on authoritative entity context dat
 Google SecOps requires several critical event context data UDM fields.
 The most critical UDM fields act as stable identifiers and relationship indicators (`principal.*`, `target.*`, `src_*`, and `dst_*` fields).
 See the list of key UDM fields belonging to the `Entity graph` feature area.
-To build a comprehensive ECG, prioritize data sources that contribute high-value identifiers and relationship data. For example:         Entity type Critical data sources Critical UDM fields for entity building     Asset (host) EDR and XDR, DNS and DHCP, Firewall, Google Cloud console Audit Logs  `metadata.event_type`, `principal.asset.asset_id`, `principal.asset.hostname`, `principal.ip`    User Identity Provider (IdP) logs, HR Feed (context), Cloud Identity Logs, Email Gateway  `principal.user.userid`, `principal.user.email_addresses`, `target.user.userid`, `principal.ip`    Network Firewall, VPN, DNS, VPC Flow Logs  `principal.ip`, `target.ip`, `src_ip`, `dst_ip`, `network.direction`    File and process EDR and XDR, Application Logs  `target.file.full_path`, `target.process.file.full_path`, `target.process.command_line`
+To build a comprehensive ECG, prioritize data sources that contribute high-value identifiers and relationship data. For example:         Entity type Critical data sources Critical UDM fields for entity building     Asset (host) EDR and XDR, DNS and DHCP, Firewall, Cloud Audit Logs  `metadata.event_type`, `principal.asset.asset_id`, `principal.asset.hostname`, `principal.ip`    User Identity Provider (IdP) logs, HR Feed (context), Cloud Identity Logs, Email Gateway  `principal.user.userid`, `principal.user.email_addresses`, `target.user.userid`, `principal.ip`    Network Firewall, VPN, DNS, VPC Flow Logs  `principal.ip`, `target.ip`, `src_ip`, `dst_ip`, `network.direction`    File and process EDR and XDR, Application Logs  `target.file.full_path`, `target.process.file.full_path`, `target.process.command_line`
 #### Example
 The ECG relies on these UDM fields to join entity context data and UDM event data in rules, searches, and dashboards.
 For example, you can join user context data in a "brute force" monitoring rule to only alert if the implicated user is also part of the "Domain Admins" group and the implicated asset is a domain controller:
