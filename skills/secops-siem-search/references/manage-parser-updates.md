@@ -37,7 +37,7 @@ To make the parser update active early, follow these steps:
 On the Compare parsers page, click Make parser update active.
 The Confirm parser update dialog appears.
 Click Confirm.
-The parser is activated for the normalization process after 20 minutes. Note: This parser version remains active until the next release cycle.
+Allow 15 to 30 minutes for the parser update to propagate across backend ingestion workers and activate for normalization. Note: This parser version remains active until the next release cycle.
 ### Skip prebuilt parser updates
 To skip the current and future prebuilt parser updates, create a custom parser as follows:
 On the Compare parsers page, click Skip update.
@@ -45,7 +45,7 @@ The Skip update and create custom parser window appears.
 Click Create custom parser.
 For the Type of parser to start with, select either the current Prebuilt Parser, or the Pending Parser Update.
 Click Create. Note: If a custom parser already exists for this log source, you cannot create another one. The following message is displayed, A custom parser already exists for this log source.
-The selected version is activated for the normalization process after 20 minutes. It appears as Custom and Active in the parsers list on the Parsers page. The earlier prebuilt version appears as Prebuilt and Inactive. Note: All future prebuilt parser updates remain visible, but they're not applied unless you disable the custom parser and revert to the prebuilt version.
+Allow 15 to 30 minutes for the selected version to activate and propagate across backend ingestion workers. It appears as Custom and Active in the parsers list on the Parsers page. The earlier prebuilt version appears as Prebuilt and Inactive. For more information about the propagation window and batch deduplication, see Configure custom parsers. Note: All future prebuilt parser updates remain visible, but they're not applied unless you disable the custom parser and revert to the prebuilt version.
 ### Revert an early update of the prebuilt parser
 If you activated the parser update early, you can still revert to the previous version until the fourth week of the month, when the update is automatically activated.
 To switch back to the previous parser version, follow these steps:
@@ -56,7 +56,7 @@ The View prebuilt parser page appears.
 Click Revert to previous version.
 The Revert to previous dialog appears. You can click Compare Parsers on the dialog to see the difference between the current and the previous versions.
 Click Confirm to revert the parser to its previous version.
-The parser is reverted to its previous version after 20 minutes.
+Allow 15 to 30 minutes for the parser to revert to its previous version and propagate across backend ingestion workers.
 ### Analyze the impact of the upcoming parser version
 Note: This feature is covered by Pre-GA Offerings Terms of the Google Security Operations Service Specific Terms. Pre-GA features might have limited support, and changes to pre-GA features might not be compatible with other pre-GA versions. For more information, see the Google SecOps Technical Support Service guidelines and the Google SecOps Service Specific Terms. If this feature isn't visible in your environment, see Manage preview features or contact your system administrator.
 Note: This feature is in Private Preview and is not available to all customers in all regions. Private Preview features are not manageable in the Public Preview Features page in the Google SecOps platform.

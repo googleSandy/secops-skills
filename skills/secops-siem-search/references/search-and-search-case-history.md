@@ -12,7 +12,9 @@ Efficiently identify and prioritize security cases based on status, activity, or
 ### Investigate an entity's timeline
 Correlate case data with other security telemetry like UDM events and entities to build a comprehensive timeline of an incident. Value: Provides deeper insights into security events, facilitating thorough investigations and better-informed decisions.
 ## Case access
-Cases and case history search in SIEM Search don't support SOAR Access mechanisms (like environments and SOC Roles) and Data RBAC scopes. A user with permissions to access SIEM Search can search for cases across all data scopes, environments, and SOC roles.
+Cases and case history in SIEM Search support data RBAC:  Global users can search all cases and case history. Scoped users can search only cases and case history where all scopes assigned to the case are included in their assigned scopes. For example, to view a case with Scope A and Scope B, a user needs both Scope A and Scope B. Cases and case history with global scope are visible only to global users. Cases and case history without assigned data access scopes (such as third-party (3P) cases) are visible to all scoped users.
+Cases and case history in SIEM Search don't enforce SOAR access mechanisms, such as environments and SOC roles. Within their authorized data scopes, users with SIEM Search permissions can search cases and case history across all environments and SOC roles.
+For more information, see Data RBAC impact on features overview and Control access to 1P cases and alerts.
 ## Query cases and case history
 This section provides examples of how to construct queries for cases and case history in SIEM Search.
 For detailed schema definitions, see the Cases and alerts schema and Case history schema references.

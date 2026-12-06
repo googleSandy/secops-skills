@@ -27,4 +27,4 @@ Auto extraction is the recommended and most straightforward path for structured 
 For more information about using this capability, see Auto Extraction overview.
 Option 2: Full custom parser (advanced):
 This option is best suited for Complex or Unique Log Formats. If the logs are complex, unstructured, or require specific regex patterns for extraction, you can create a full custom parser on your own. This grants you complete ownership of the parser logic and allows for instant updates and iteration.
-For more information about how to manage full custom parsers, see Custom parsers.
+For more information about how to manage full custom parsers, see Configure custom parsers.

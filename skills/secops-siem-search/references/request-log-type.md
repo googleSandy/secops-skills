@@ -13,7 +13,7 @@ This path is recommended for proprietary or tenant-specific logs where speed and
 Recommendation: Use a custom log type if the format is intended only for internal use within your tenant, even if the source product is commercial.
 Ownership: Created and fully managed by your organization.
 Parser requirement: You must configure the corresponding custom parsers in-house.
-Availability: The custom log types and parsers become available only to your organization approximately 10 minutes after creation.
+Availability: Custom log types become available only to your organization approximately 10 minutes after creation. After you create and submit a custom parser, allow 15 to 30 minutes for it to propagate across backend ingestion workers. For more information, see Configure custom parsers.
 For information about corresponding prebuilt parsers and custom parsers, see Manage prebuilt and custom parsers.
 ## Create a custom log type
 To create a custom log type, do the following:

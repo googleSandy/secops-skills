@@ -1,6 +1,6 @@
 # SecOps: All Supported Log Types
 
-> **Last Updated:** 2026-12-01  
+> **Last Updated:** 2026-12-04  
 > **Source:** https://docs.cloud.google.com/chronicle/docs/ingestion/parser-list/supported-default-parsers
 
 SecOps: All Supported Log Types
@@ -424,6 +424,7 @@ For premium/standard tier split see `premium-log-types.md` and `standard-log-typ
 | `GCP_IAM_ANALYSIS` | Google Cloud IAM Analysis |
 | `GCP_IAM_CONTEXT` | IAM Context |
 | `GCP_IDS` | Cloud Intrusion Detection System |
+| `GCP_KUBERNETES_CONTAINER_SECURITY` | GCP_KUBERNETES_CONTAINER_SECURITY |
 | `GCP_KUBERNETES_CONTEXT` | GCP_KUBERNETES_CONTEXT |
 | `GCP_LOADBALANCING` | Cloud Load Balancing |
 | `GCP_MODEL_ARMOR` | GCP_MODEL_ARMOR |
@@ -969,6 +970,7 @@ For premium/standard tier split see `premium-log-types.md` and `standard-log-typ
 | `VARONIS` | Varonis |
 | `VECTRA_ALERTS` | Vectra Alerts |
 | `VECTRA_DETECT` | Vectra Detect |
+| `VECTRA_RUX` | Vectra Respond UX |
 | `VECTRA_STREAM` | Vectra Stream |
 | `VECTRA_XDR` | Vectra XDR |
 | `VEEAM` | Veeam |
