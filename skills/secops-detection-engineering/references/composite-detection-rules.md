@@ -17,9 +17,11 @@ For example, multiple rules can store a string (such as a URL, filename, or regi
 Example: Suppose a detection rule produces the following information:
 Outcome variable: `dest_domain = "cymbal.com"`
 UDM field: `target.hostname = "cymbal.com"`
+Meta label: `author = "Security Team"`
 In the composite rule, you can access this data using the following paths:
 `detection.detection.variables["dest_domain"].string_val` to access the `dest_domain` outcome variable.
 `detection.collection_elements.references.event.target.hostname` to access the `target.hostname` UDM field.
+`detection.detection.rule_labels["author"]` to access the `author` metadata label from the rule's `meta` section. The `detection.detection.rule_author` field isn't populated on detections.
 `detection.time_window.start_time.seconds` to access the detection's start timestamp.
 The Collection API and the `SecurityResult` API provide access to both:  Detection metadata and outcome values (`detection.detection`) Underlying UDM events from referenced rules (`collection_elements`)
 ### Reference detection content with rule ID or name

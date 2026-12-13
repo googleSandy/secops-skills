@@ -16,3 +16,5 @@ rule failed_logins_from_new_location {
 }
 
 ```
+When a rule generates a detection, the `detection.detection.rule_labels` field stores key-value pairs, such as the `author` key, defined in the rule's `meta` section. To query these labels in dashboards and search, use map syntax—for example, `detection.detection.rule_labels["author"]` or `detection.detection.rule_labels["META_KEY"]`, where `META_KEY` is the metadata key. In composite detection rules, prefix the path with an event variable (for example, `$d.detection.detection.rule_labels["author"]`). The `detection.detection.rule_author` field isn't populated on detections, so querying it returns empty values.
+For more information about detection fields, see the YARA-L 2.0 dashboard query library.
