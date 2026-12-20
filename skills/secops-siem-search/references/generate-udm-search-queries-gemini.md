@@ -2,23 +2,21 @@
 
 # Generate search queries with Gemini
 Supported in:    Unified SecOps   SIEM
-This document explains how you can use Gemini to generate search queries from the Gemini pane or when using Google Security Operations search.
-For best results, we recommend using the Gemini pane to generate search queries.
-Generate a search query using the Gemini pane
+This document explains how you can use Gemini to generate search queries from the Gemini in SecOps pane or when using Google Security Operations search.
+For best results, we recommend using the Gemini in SecOps pane to generate search queries.
+Generate a search query using the Gemini in SecOps pane
 Generate a search query using natural language
-## Generate a search query using the Gemini pane
-Sign in to Google SecOps. Click the Gemini logo to open the Gemini pane.
-Enter a natural language prompt and press Enter. The natural language prompt must be in English.
-Figure 1. Open Gemini pane and enter prompt.
-Review the generated search query. The search query uses YARA-L 2.0 syntax. If the generated search query meets your requirements, click Run search. Gemini produces a results summary along with suggested actions.
-### Example search prompts and follow-up questions
-`Show me all failed logins for the last 3 days`  `Generate a rule to help detect that behavior in the future`  `Show me events associated with the principle user izumi.n`  `Who is this user?`  `Search for all of the events associated with the IP 198.51.100.121 in the last 3 hours`  `List all of the domains in the results set` `What types of events were returned?`  `Show me events from my firewall in the last 24 hours`  `What were the 16 unique hostnames in the results set?` `What were the 9 unique IPs associated with the results set?`
+## Generate a search query using the Gemini in SecOps pane
+Use natural language to generate a YARA-L 2.0 search query that you can use to search for specific events in Google SecOps SIEM.
+Try out the following example search prompts and follow-up questions in the Gemini in SecOps pane:  `Show me all failed logins for the last 3 days`  `Generate a rule to help detect that behavior in the future`  `Show me events associated with the principal user random.user`  `Who is this user?`  `Search for all of the events associated with the IP 198.51.100.121 in the last 3 hours`  `List all of the domains in the results set` `What types of events were returned?`  `Show me events from my firewall in the last 24 hours`  `What were the 16 unique hostnames in the results set?` `Narrow the query to only return results for failed attempts` `Change the time range to the last 7 days`
+Review the generated search query. The search query uses YARA-L 2.0 syntax. If the generated search query meets your requirements, click Run search. Otherwise, click Edit in Search Page to modify the query.
+After running the search query, Gemini produces a results summary along with suggested actions.
 ## Generate a search query using natural language
 Using the Google SecOps search feature, you can enter a natural language query about your data, and Gemini can translate this into a search query to run against UDM events.
-For better results, we recommend using the Gemini pane to generate search queries.
+For better results, we recommend using the Gemini in SecOps pane to generate search queries.
 To use a natural language search to create a search query, complete the following steps:  Sign in to Google SecOps. Go to Investigation > SIEM Search.
 Enter a search statement in the natural language query bar and click Generate Query. You must use English for the search.
-Figure 2. Enter a natural language search and click Generate Query.
+Figure 1. Enter a natural language search and click Generate Query.
 The following statements are examples that might generate a useful search:   network connections from 10.5.4.3 to google.com failed user logins over the last 3 days emails with file attachments sent to john@example.com or jane@example.com all Cloud service accounts created yesterday outbound network traffic from 10.16.16.16 or 10.17.17.17 all network connections to facebook.com or tiktok.com service accounts created in Google Cloud yesterday Windows executables modified between 8 AM and 1 PM on May 1, 2023 all activity from winword.exe on lab-pc scheduled tasks created or modified on exchange01 during the last week email messages that contain PDF attachments emails sent by or sent from admin@acme.com on September 1 any files with the hash 44d88612fea8a8f36de82e1278abb02f all activity associated with user "sam@acme.com"
 If the search statement includes a time-based term, the time picker is automatically adjusted to match. For example, this would apply to the following searches:    yesterday  within the last 5 days  on Jan 1, 2023
 If the search statement can't be interpreted, you see the following message: "Sorry, no valid query could be generated. Try asking a different way."

@@ -496,6 +496,11 @@ This is because regular expressions in parser code require an additional escape 
 This applies only to the shorthand characters, such as `\s`, `\r`, and `\t`. Other characters, such as ``, do not need to be escaped further.
 ### Grok pattern to extract email addresses that start with a numeral
 In customer-specific parsers and code snippet parser extensions, don't use an `EMAILADDRESS` Grok pattern to extract email addresses that start with a numeral. As a workaround, you can use the `DATA` Grok pattern and then apply a regular expression validation at the mapping stage.
+### The `TIME` and `SYSLOGTIMESTAMP` Grok patterns capture an extra character
+When you extract a timestamp with `TIME`, `SYSLOGTIMESTAMP`, or `DATESTAMP` without a mandatory adjacent delimiter (for example, `"^%{SYSLOGTIMESTAMP:ts}"` or `"^%{SYSLOGTIMESTAMP:ts}%{SPACE}"`), the captured value can include an adjacent non-digit character, such as a trailing space (`"Mar 15 11:08:06 "`). A downstream `date` filter expecting `"MMM dd HH:mm:ss"` or `"MMM d HH:mm:ss"` then returns a parse error unless you catch it with `on_error`.
+This issue occurs because Google SecOps uses Go's RE2 regular expression engine, which doesn't support lookaround assertions. As a result, `TIME` is defined with greedy optional `([^0-9]?)` capture groups instead of upstream Logstash's zero-width assertions.
+To resolve this issue, use one of the following workarounds:  Add a required trailing delimiter in the Grok pattern (for example, `"^%{SYSLOGTIMESTAMP:ts} "`). If two or more spaces follow the timestamp, the token still captures one space. Bypass `TIME` with explicit tokens: `"^(?P<ts>%{MONTH} +%{MONTHDAY} %{HOUR}:%{MINUTE}:%{SECOND})"`. Trim whitespace with `mutate { gsub => [ "ts", "^\\s+|\\s+$", "" ] }`, or add trailing-space format strings (such as `"MMM dd HH:mm:ss "`) to the `date` filter.
+For the full list of affected patterns and code examples, see Differences from upstream Logstash Grok patterns.
 ### A complete example
 This section describes the previous rules as an end-to-end example. Here's an unstructured text string, and the standard regular expression written to parse the string. Finally, it includes the modified regular expression that functions in parser code.
 The following is the original text string.

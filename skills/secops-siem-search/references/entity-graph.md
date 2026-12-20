@@ -2,7 +2,7 @@
 
 #  Entity Context Graph overview
 Supported in:    Unified SecOps   SIEM
-This document provides an overview of the Entity Context Graph (ECG), covering its data sources, processing pipeline, and applications in rules and search. The ECG is a core entity data model that provides essential context for advanced threat detection, investigation, and threat hunting in detection rules, search, and dashboards. The ECG processing pipeline (merges) contextual information from across each Google SecOps environment.
+This document provides an overview of the Entity Context Graph (ECG), covering its data sources, processing pipeline, and applications in rules and search. The ECG is a core entity data model that provides essential context for advanced threat detection, investigation, and threat hunting in detection rules, search, and dashboards. The ECG processing pipeline merges contextual information from across each Google Security Operations environment.
 The ECG also calculates summary metrics for entities. These include prevalence (how often a specific entity occurs in your UDM data compared to other entities), and an entity's `first-seen-time` and `last-seen-time`. It also identifies key enrichment sources and indicators of compromise (IOC) sources like Google Threat Intelligence (GTI), Safe Browsing, WHOIS, and VirusTotal data.
 The ECG uses UDM events to do the following:  Build an enriched, correlated, and comprehensive view of internal entities (assets and users) and external entities (IOCs). Identify the relationships between these entities.
 ## Data sources for the ECG
@@ -129,37 +129,37 @@ These sources include external threat intelligence and reputation data from both
 ### Ingest Google Threat Intelligence data
 Google SecOps ingests data from Google Threat Intelligence (GTI) data sources, providing contextual information for investigating activity in your environment.
 Query the following data sources:  GTI Tor Exit Nodes: IP addresses that are known Tor exit nodes. GTI Benign Binaries: Files that are either part of the original operating system distribution or were updated by an official operating system patch. Some official operating system binaries that have been abused by an adversary through activity common in living-off-the-land attacks are excluded from this data source, such as those focused on initial entry vectors. GTI Remote Access Tools: Files that have frequently been used by malicious actors. These tools are generally legitimate applications that are sometimes abused to remotely connect to compromised systems.
-Contextual data is stored globally as entities. You can query the data using detection engine rules. Include the following UDM fields and values in the rule to query these global entities:  `graph.metadata.vendor_name` = `Google Threat Intelligence` `graph.metadata.product_name` = `GTI Feed`  Note: In the following sections, replace the placeholder `<variable_name>` with the unique variable name you use in a rule to identify a UDM record.
+Contextual data is stored globally as entities. You can query the data using detection engine rules. Include the following UDM fields and values in the rule to query these global entities:  `graph.metadata.vendor_name` = `Google Cloud Threat Intelligence` `graph.metadata.product_name` = `GCTI Feed`  Note: In the following sections, replace the placeholder `<variable_name>` with the unique variable name you use in a rule to identify a UDM record.
 #### Timed versus timeless Google Threat Intelligence data sources
 Google Threat Intelligence data sources include timed or timeless types.
 Each entry in timed data sources has an associated time range. For example, if Google SecOps generates a detection on day 1, it is expected to generate the same detection for day 1 during a retrohunt on any future day.
 Timeless data sources have no associated time range, as only the latest dataset needs to be considered. These data sources are typically used for data that is not expected to change, such as file hashes. If Google SecOps doesn't generate a detection on day 1, a detection might still be generated for day 1 during a retrohunt on day 2 if a new entry was added to the timeless data source.
 #### Data about Tor exit node IP addresses
 Google SecOps ingests and stores IP addresses that are known Tor exit nodes. Tor exit nodes are points where traffic exits the Tor network. This data is timed.
-Google SecOps stores information ingested from this data source in the following UDM fields:        UDM field Description     `<variable_name>.graph.metadata.vendor_name` Stores the value `Google Threat Intelligence`.   `<variable_name>.graph.metadata.product_name` Stores the value `GTI Feed`.   `<variable_name>.graph.metadata.threat.threat_feed_name` Stores the value `Tor Exit Nodes`.   `<variable_name>.graph.entity.artifact.ip` Stores the IP address ingested from the GTI data source.
+Google SecOps stores information ingested from this data source in the following UDM fields:        UDM field Description     `<variable_name>.graph.metadata.vendor_name` Stores the value `Google Cloud Threat Intelligence`.   `<variable_name>.graph.metadata.product_name` Stores the value `GCTI Feed`.   `<variable_name>.graph.metadata.threat.threat_feed_name` Stores the value `Tor Exit Nodes`.   `<variable_name>.graph.entity.artifact.ip` Stores the IP address ingested from the GTI data source.
 ##### Example search
 ```
 graph.metadata.source_type ="GLOBAL_CONTEXT"
-graph.metadata.product_name = "GTI Feed"
+graph.metadata.product_name = "GCTI Feed"
 graph.metadata.threat.threat_feed_name = "Tor Exit Nodes"
 
 ```
 For examples of how to query this data in YARA-L rules, see Tor exit node detection.
 #### Data about benign operating system files
-Google SecOps ingests and stores file hashes from the GTI Benign Binaries data source. Google SecOps stores information ingested from this data source in the following UDM fields. Benign binaries data is timeless.        UDM field Description     `<variable_name>.graph.metadata.vendor_name` Stores the value `Google Threat Intelligence`.   `<variable_name>.graph.metadata.product_name` Stores the value `GTI Feed`.   `<variable_name>.graph.metadata.threat.threat_feed_name` Stores the value `Benign Binaries`.   `<variable_name>.graph.entity.file.sha256` Stores the SHA256 hash value of the file.   `<variable_name>.graph.entity.file.sha1` Stores the SHA-1 hash value of the file.   `<variable_name>.graph.entity.file.md5` Stores the MD5 hash value of the file.
+Google SecOps ingests and stores file hashes from the GTI Benign Binaries data source. Google SecOps stores information ingested from this data source in the following UDM fields. Benign binaries data is timeless.        UDM field Description     `<variable_name>.graph.metadata.vendor_name` Stores the value `Google Cloud Threat Intelligence`.   `<variable_name>.graph.metadata.product_name` Stores the value `GCTI Feed`.   `<variable_name>.graph.metadata.threat.threat_feed_name` Stores the value `Benign Binaries`.   `<variable_name>.graph.entity.file.sha256` Stores the SHA256 hash value of the file.   `<variable_name>.graph.entity.file.sha1` Stores the SHA-1 hash value of the file.   `<variable_name>.graph.entity.file.md5` Stores the MD5 hash value of the file.
 ##### Example search
 ```
 graph.metadata.source_type ="GLOBAL_CONTEXT"
-graph.metadata.product_name = "GTI Feed"
+graph.metadata.product_name = "GCTI Feed"
 graph.metadata.threat.threat_feed_name = "Benign Binaries"
 
 ```
 #### Data about remote access tools
-Remote access tools include file hashes for known remote access tools such as VNC clients that malicious actors have frequently used. These tools are generally legitimate applications that are sometimes abused to remotely connect to compromised systems. Google SecOps stores information ingested from this data source in the following UDM fields. Remote access tools data is timeless.        UDM field Description     `<variable_name>.graph.metadata.vendor_name` Stores the value `Google Threat Intelligence`.   `<variable_name>.graph.metadata.product_name` Stores the value `GTI Feed`.   `<variable_name>.graph.metadata.threat.threat_feed_name` Stores the value `Remote Access Tools`.   `<variable_name>.graph.entity.file.sha256` Stores the SHA256 hash value of the file.   `<variable_name>.graph.entity.file.sha1` Stores the SHA-1 hash value of the file.   `<variable_name>.graph.entity.file.md5` Stores the MD5 hash value of the file.
+Remote access tools include file hashes for known remote access tools such as VNC clients that malicious actors have frequently used. These tools are generally legitimate applications that are sometimes abused to remotely connect to compromised systems. Google SecOps stores information ingested from this data source in the following UDM fields. Remote access tools data is timeless.        UDM field Description     `<variable_name>.graph.metadata.vendor_name` Stores the value `Google Cloud Threat Intelligence`.   `<variable_name>.graph.metadata.product_name` Stores the value `GCTI Feed`.   `<variable_name>.graph.metadata.threat.threat_feed_name` Stores the value `Remote Access Tools`.   `<variable_name>.graph.entity.file.sha256` Stores the SHA256 hash value of the file.   `<variable_name>.graph.entity.file.sha1` Stores the SHA-1 hash value of the file.   `<variable_name>.graph.entity.file.md5` Stores the MD5 hash value of the file.
 ##### Example search
 ```
 graph.metadata.source_type ="GLOBAL_CONTEXT"
-graph.metadata.product_name = "GTI Feed"
+graph.metadata.product_name = "GCTI Feed"
 graph.metadata.threat.threat_feed_name = "Remote Access Tools"
 
 ```
@@ -203,7 +203,7 @@ graph.entity.domain.registry_data_raw_text != b""
 
 ```
 ### Best practices: Identify global context enriched data sources
-To improve rule performance, include a filter in rules that uses data from Global context enrichment sources. This filter should identify the specific enrichment type or source.
+To improve rule performance, include a filter in rules that use data from Global context enrichments. This filter should identify the specific enrichment type or source.
 The following filter parameters identify the enrichment type or source: `entity_type`, `product_name`, and `vendor_name`.
 For example, include the following filter fields in the `events` section of the rule that joins WHOIS data:
 ```

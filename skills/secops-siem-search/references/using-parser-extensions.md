@@ -162,7 +162,7 @@ If the raw log sample displayed in the Raw Log panel contains a Syslog header, t
 Google SecOps will need the Syslog and Target fields to pre-preprocess the Syslog header, to extract the structured portion of the log.
 Define these fields:
 Syslog: This is a user-defined pattern that preprocesses and separates a Syslog header from the structured portion of a raw log.
-Specify the extraction pattern, using Grok and regular expressions, that identifies the Syslog header and the raw log message. For details, see Define the Syslog extractor fields.
+Specify the extraction pattern, using Grok and regular expressions, that identifies the Syslog header and the raw log message. For details, see Define the Syslog extractor fields. Because Google SecOps uses the RE2 regular expression engine, some built-in patterns (such as `TIME` and `SYSLOGTIMESTAMP`) differ from upstream Logstash; see Differences from upstream Logstash Grok patterns.
 Target: Variable name in the Syslog field that stores the structured portion of the log.
 Specify the variable name in the extraction pattern that stores the structured portion of the log.
 This is an example of an extraction pattern and a variable name for the Syslog and Target fields, respectively.

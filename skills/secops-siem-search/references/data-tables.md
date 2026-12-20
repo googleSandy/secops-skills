@@ -88,7 +88,7 @@ You can use a data table as a multicolumn reference list. While a reference list
 Join a data table with an event or entity
 You can link UDM events to a data table using the equality (`=`) operator for row-based comparisons. This comparison lets you filter the data. A row-based comparison evaluates as `true` only if all conditions in the statement match a single row in the data table.
 ### Filter UDM event and entity data using a data table
-You can filter UDM events and entities by comparing them to entries in a data table. Join the data table with a UDM event or entity using row-based or column-based comparisons.
+You can filter UDM events and entities by comparing them to entries in a data table. Join the data table with a UDM event or entity using row-based or column-based comparisons. Note: Basic dashboard data filters don't apply to charts that are sourced from data tables, join queries, or multi-stage queries. See Native dashboards for more information.
 #### Row-based and column-based comparisons in data tables
 Comparison type Key logic Common operators Example syntax When to use     Row-based All conditions must match within the SAME row `=`, `!=`, `>`, `>=`, `<`, `<=` `$e.field = %table.col_a` When the relationship between multiple column values in the same row matters.   Column-based Value must exist ANYWHERE in the column `IN`, `IN regex`, `IN cidr` `$e.field IN %table.col_b` When checking for the presence of a value within a set of values in a single column.
 Link UDM events to data tables using Row-based or Column-based comparison methods:
